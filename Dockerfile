@@ -32,6 +32,7 @@ COPY backend ./backend
 COPY demo_data.csv customer_churn.csv daily-bike-share.csv ./
 COPY ARGUS_Workflow_Diagram.html glimpse_logo.png ./
 COPY api_keys.txt ./api_keys.txt
+COPY .streamlit ./.streamlit
 
 # Copy built frontend assets from builder stage
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist

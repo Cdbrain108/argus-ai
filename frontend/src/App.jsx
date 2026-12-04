@@ -500,6 +500,7 @@ function App() {
       applyDataset(data, prof, prevw, targetPage)
       setUploadModalOpen(false)
       setUploadModalForNewChat(false)
+      setAuthModalOpen(false)
       setView('workspace')
       window.scrollTo(0, 0)
       setToast(`${meta.name} loaded successfully!`)
@@ -779,27 +780,15 @@ function App() {
       {view === 'landing' ? (
         <Landing
           onEnter={() => {
-            if (!user) {
-              setToast('Please log in or sign up to upload datasets.')
-              openAuth('login', true)
-              return
-            }
             if (dataset) {
               setView('workspace')
               window.scrollTo(0, 0)
               return
             }
-            setUploadModalForNewChat(false)
-            setUploadModalOpen(true)
+            loadDemo('titanic')
           }}
-          onDemo={() => {
-            if (!user) {
-              setToast('Please log in or sign up to run analyses.')
-              openAuth('login', true)
-              return
-            }
-            setUploadModalForNewChat(false)
-            setUploadModalOpen(true)
+          onDemo={(demoKey) => {
+            loadDemo(typeof demoKey === 'string' ? demoKey : 'titanic')
           }}
           onOpenAuth={openAuth}
           user={user}

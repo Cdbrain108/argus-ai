@@ -343,8 +343,10 @@ def run_bivariate_tool(dataset_id: str, col_a: str = "", col_b: str = "", aggreg
         chi2 = stats["chi2"]
         pval = stats.get("chi2_p_value")
         cv = stats.get("cramers_v")
-        sig = "significant association" if pval is not None and pval < 0.05 else "no significant association"
-        insights.append(f"Chi-square test: {sig} (chi² = {chi2}, p = {pval}, Cramér's V = {cv}).")
+        p_desc = "p < 0.001" if pval == 0.0 or (pval is not None and pval < 0.001) else f"p = {pval}"
+        strength = "strong" if cv and cv >= 0.3 else ("moderate" if cv and cv >= 0.1 else "weak")
+        sig = f"statistically significant {strength} association ({p_desc})" if pval is not None and pval < 0.05 else f"no significant relationship ({p_desc})"
+        insights.append(f"Categorical Independence Test: {col_a} and {col_b} exhibit {sig} (Chi-square chi² = {chi2}, Cramér's V = {cv}).")
 
     # 4. Identifier sequence drift insight
     if stats.get("is_identifier_binned"):
